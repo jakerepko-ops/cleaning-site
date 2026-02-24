@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valley Cleaners | State College, PA</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --yellow: #F5C518;
+    --yellow-light: #FFF8DC;
+    --blue: #1B3A5C;
+    --blue-light: #2A5A8C;
+    --white: #FFFFFF;
+    --gray: #F7F7F7;
+    --text: #333333;
+  }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: var(--text); line-height: 1.6; }
+  a { text-decoration: none; color: inherit; }
+
+  /* NAV */
+  nav {
+    background: var(--blue);
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--yellow);
+    padding: 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .logo span { color: var(--white); font-weight: 400; }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+  nav ul li a {
+    color: var(--white);
+    font-weight: 500;
+    padding: 0.5rem 0;
+    transition: color 0.2s;
+  }
+  nav ul li a:hover { color: var(--yellow); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+    color: var(--white);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+  }
+  .hero h1 em {
+    color: var(--yellow);
+    font-style: normal;
+  }
+  .hero p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    opacity: 0.9;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--blue);
+    padding: 0.9rem 2.2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(245,197,24,0.4);
+  }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--yellow);
+    color: var(--yellow);
+    margin-left: 1rem;
+  }
+  .btn-outline:hover {
+    background: var(--yellow);
+    color: var(--blue);
+  }
+  .hero-badges {
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(255,255,255,0.1);
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  /* SECTIONS */
+  section { padding: 4rem 2rem; }
+  .section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .section-title h2 {
+    font-size: 2rem;
+    color: var(--blue);
+    margin-bottom: 0.5rem;
+  }
+  .section-title p {
+    color: #666;
+    max-width: 550px;
+    margin: 0 auto;
+  }
+  .section-title h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--yellow);
+    margin: 0.5rem auto 0;
+    border-radius: 2px;
+  }
+
+  /* SERVICES */
+  .services { background: var(--gray); }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-top: 4px solid var(--yellow);
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  }
+  .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  .card h3 {
+    color: var(--blue);
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+  }
+  .card p { color: #666; font-size: 0.95rem; }
+  .card .price {
+    margin-top: 1rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  .card .price span {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: #888;
+  }
+
+  /* ABOUT */
+  .about-content {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .about-photo {
+    background: linear-gradient(135deg, var(--yellow-light), #e8f0fe);
+    border-radius: 12px;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    border: 3px solid var(--yellow);
+  }
+  .about-text h3 {
+    color: var(--blue);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .about-text p { color: #555; margin-bottom: 1rem; }
+  .about-text ul {
+    list-style: none;
+    margin-top: 1rem;
+  }
+  .about-text ul li {
+    padding: 0.3rem 0;
+    color: #555;
+  }
+  .about-text ul li::before {
+    content: "\2713";
+    color: var(--yellow);
+    font-weight: 700;
+    margin-right: 0.5rem;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--gray); }
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .testimonial {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-left: 4px solid var(--yellow);
+  }
+  .stars { color: var(--yellow); font-size: 1.1rem; margin-bottom: 0.8rem; }
+  .testimonial p { color: #555; font-style: italic; margin-bottom: 1rem; }
+  .testimonial .author { font-weight: 600; color: var(--blue); }
+  .testimonial .location { color: #888; font-size: 0.85rem; }
+
+  /* PRICING */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .pricing-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 2px solid #eee;
+    position: relative;
+  }
+  .pricing-card.featured {
+    border-color: var(--yellow);
+    transform: scale(1.05);
+  }
+  .pricing-card.featured::before {
+    content: "Most Popular";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--yellow);
+    color: var(--blue);
+    padding: 0.2rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .pricing-card h3 { color: var(--blue); margin-bottom: 0.5rem; }
+  .pricing-card .price-tag {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin: 1rem 0;
+  }
+  .pricing-card .price-tag span { font-size: 1rem; font-weight: 400; color: #888; }
+  .pricing-card ul {
+    list-style: none;
+    margin: 1.5rem 0;
+    text-align: left;
+  }
+  .pricing-card ul li {
+    padding: 0.4rem 0;
+    color: #555;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .pricing-card ul li::before {
+    content: "\2713";
+    color: var(--yellow);
+    font-weight: 700;
+    margin-right: 0.5rem;
+  }
+
+  /* CTA */
+  .cta {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+    color: var(--white);
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+  .cta h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+  .cta p { opacity: 0.9; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .cta .phone {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--yellow);
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  /* CONTACT FORM */
+  .contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .contact-form label {
+    display: block;
+    font-weight: 600;
+    color: var(--blue);
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+  }
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  .contact-form input:focus,
+  .contact-form select:focus,
+  .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--yellow);
+  }
+  .contact-form textarea { resize: vertical; min-height: 100px; }
+  .form-full { margin-bottom: 1rem; }
+  .form-submit { text-align: center; margin-top: 1.5rem; }
+
+  /* GUARANTEE BANNER */
+  .guarantee {
+    background: var(--yellow);
+    color: var(--blue);
+    text-align: center;
+    padding: 2.5rem 2rem;
+  }
+  .guarantee-inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .guarantee h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+  .guarantee p {
+    font-size: 1.05rem;
+    opacity: 0.85;
+  }
+  .guarantee-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* SAY NO / SAY YES */
+  .lifestyle {
+    background: var(--white);
+    padding: 4rem 2rem;
+  }
+  .lifestyle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .lifestyle-item {
+    background: var(--gray);
+    border-radius: 12px;
+    padding: 1.8rem;
+    text-align: center;
+    border-bottom: 3px solid var(--yellow);
+  }
+  .lifestyle-item .no {
+    color: #c0392b;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+  }
+  .lifestyle-item .no-text {
+    color: #888;
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+    text-decoration: line-through;
+  }
+  .lifestyle-item .yes {
+    color: #27ae60;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+  }
+  .lifestyle-item .yes-text {
+    color: var(--blue);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--blue);
+    color: rgba(255,255,255,0.7);
+    padding: 2.5rem 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .footer-col h4 {
+    color: var(--yellow);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+  .footer-col p, .footer-col a {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+  }
+  .footer-col a:hover { color: var(--yellow); }
+  .footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.85rem;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { flex-direction: column; padding: 1rem; }
+    nav ul { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .hero h1 { font-size: 2rem; }
+    .about-content { grid-template-columns: 1fr; }
+    .pricing-card.featured { transform: scale(1); }
+    .form-row { grid-template-columns: 1fr; }
+    .btn-outline { margin-left: 0; margin-top: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">&#x2728; Happy Valley Cleaners <span>| State College</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>A <em>Spotless</em> Home in<br>Happy Valley</h1>
+  <p>Family-owned and proudly serving State College, PA since 2012. We treat every home like our own.</p>
+  <a href="#contact" class="btn">Get a Free Quote</a>
+  <a href="tel:8145551234" class="btn btn-outline">Call (814) 555-1234</a>
+  <div class="hero-badges">
+    <div class="badge">&#127968; 2,000+ Homes Cleaned</div>
+    <div class="badge">&#11088; 4.9 Google Rating</div>
+    <div class="badge">&#128155; Family Owned &amp; Operated</div>
+  </div>
+</section>
+
+<!-- GUARANTEE BANNER -->
+<section class="guarantee">
+  <div class="guarantee-inner">
+    <div class="guarantee-icon">&#128170;</div>
+    <h2>100% Satisfaction Guarantee</h2>
+    <p>Not happy with any part of your clean? Let us know within 24 hours and we'll come back and re-clean it — free. No questions asked.</p>
+  </div>
+</section>
+
+<!-- SAY NO / SAY YES -->
+<section class="lifestyle">
+  <div class="section-title">
+    <h2>Take Back Your Weekends</h2>
+    <p>Hiring us means saying "no" to chores and "yes" to the things that matter.</p>
+  </div>
+  <div class="lifestyle-grid">
+    <div class="lifestyle-item">
+      <div class="no">Say no to</div>
+      <div class="no-text">Scrubbing toilets on Saturday</div>
+      <div class="yes">Say yes to</div>
+      <div class="yes-text">Tailgating at Beaver Stadium</div>
+    </div>
+    <div class="lifestyle-item">
+      <div class="no">Say no to</div>
+      <div class="no-text">Mopping floors after work</div>
+      <div class="yes">Say yes to</div>
+      <div class="yes-text">Reading bedtime stories</div>
+    </div>
+    <div class="lifestyle-item">
+      <div class="no">Say no to</div>
+      <div class="no-text">Dusting every weekend</div>
+      <div class="yes">Say yes to</div>
+      <div class="yes-text">Hiking at Rothrock State Forest</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-title">
+    <h2>Our Services</h2>
+    <p>From weekly upkeep to deep cleans, we've got Happy Valley covered.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-icon">&#128171;</div>
+      <h3>Standard Clean</h3>
+      <p>Regular maintenance cleaning for kitchens, bathrooms, living areas, and bedrooms. Perfect for keeping your home fresh week to week.</p>
+      <div class="price">From $120 <span>/ visit</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#10024;</div>
+      <h3>Deep Clean</h3>
+      <p>Top-to-bottom scrub including baseboards, inside appliances, window sills, and all those spots that get overlooked.</p>
+      <div class="price">From $220 <span>/ visit</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#128230;</div>
+      <h3>Move In / Move Out</h3>
+      <p>Get your deposit back or start fresh. We clean every corner so you don't have to. Popular with students and landlords.</p>
+      <div class="price">From $280 <span>/ home</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#127970;</div>
+      <h3>Small Office Clean</h3>
+      <p>Keep your downtown State College office or storefront looking professional. Flexible weekly or biweekly scheduling.</p>
+      <div class="price">From $95 <span>/ visit</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#128054;</div>
+      <h3>Pet-Friendly Clean</h3>
+      <p>Safe, non-toxic products and extra attention to fur, dander, and those hard-to-reach pet zones.</p>
+      <div class="price">From $140 <span>/ visit</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#127879;</div>
+      <h3>Post-Event Cleanup</h3>
+      <p>Game day aftermath? Party cleanup? We'll have your place back to normal fast. Same-day availability.</p>
+      <div class="price">From $180 <span>/ visit</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-title">
+    <h2>About Us</h2>
+    <p>Your neighbors, not a franchise.</p>
+  </div>
+  <div class="about-content">
+    <div class="about-photo">&#128104;&#8205;&#128105;&#8205;&#128103;</div>
+    <div class="about-text">
+      <h3>Meet the Millers</h3>
+      <p>We're Dave and Lisa Miller, lifelong Centre County residents. What started as Lisa cleaning homes between classes at Penn State turned into a family business we're proud to run.</p>
+      <p>Every cleaner on our team is background-checked, insured, and trained by us personally. We don't cut corners — literally.</p>
+      <ul>
+        <li>Fully licensed &amp; insured</li>
+        <li>Background-checked employees</li>
+        <li>Eco-friendly products available</li>
+        <li>Serving all of Centre County</li>
+        <li>100% satisfaction guarantee</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="section-title">
+    <h2>What Our Neighbors Say</h2>
+    <p>Real reviews from real State College folks.</p>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"We've used Happy Valley Cleaners for three years. They're always on time, thorough, and Lisa is wonderful to work with. Our house on Waupelani has never looked better."</p>
+      <div class="author">Karen T.</div>
+      <div class="location">Toftrees, State College</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"Hired them for a move-out clean on my College Ave apartment. Got my full deposit back. Worth every penny. The landlord even asked who I used."</p>
+      <div class="author">Marcus J.</div>
+      <div class="location">Downtown State College</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"Between two dogs and three kids, our place is chaos. Their pet-friendly service is a game changer. No chemical smell, everything spotless."</p>
+      <div class="author">Priya &amp; Raj S.</div>
+      <div class="location">Park Forest, State College</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-title">
+    <h2>Simple Pricing</h2>
+    <p>No hidden fees. Free estimates on every job.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <h3>One-Time Clean</h3>
+      <div class="price-tag">$120+ <span>/ visit</span></div>
+      <ul>
+        <li>Kitchen &amp; bathrooms</li>
+        <li>Dusting &amp; vacuuming</li>
+        <li>Mopping all floors</li>
+        <li>Trash removal</li>
+      </ul>
+      <a href="#contact" class="btn">Book Now</a>
+    </div>
+    <div class="pricing-card featured">
+      <h3>Weekly / Biweekly</h3>
+      <div class="price-tag">$99+ <span>/ visit</span></div>
+      <ul>
+        <li>Everything in One-Time</li>
+        <li>Recurring schedule discount</li>
+        <li>Priority booking</li>
+        <li>Same cleaner every visit</li>
+      </ul>
+      <a href="#contact" class="btn">Book Now</a>
+    </div>
+    <div class="pricing-card">
+      <h3>Deep Clean</h3>
+      <div class="price-tag">$220+ <span>/ visit</span></div>
+      <ul>
+        <li>Inside ovens &amp; fridges</li>
+        <li>Baseboards &amp; window tracks</li>
+        <li>Light fixtures &amp; fans</li>
+        <li>Behind &amp; under furniture</li>
+      </ul>
+      <a href="#contact" class="btn">Book Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA + CONTACT -->
+<section class="cta" id="contact">
+  <h2>Ready for a Cleaner Home?</h2>
+  <p>Get your free, no-obligation quote today. Most quotes returned same day.</p>
+  <a href="tel:8145551234" class="phone">(814) 555-1234</a>
+  <div class="contact-form">
+    <div class="form-row">
+      <div>
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Jane Smith">
+      </div>
+      <div>
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" placeholder="(814) 555-0000">
+      </div>
+    </div>
+    <div class="form-row">
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="jane@example.com">
+      </div>
+      <div>
+        <label for="service">Service Needed</label>
+        <select id="service">
+          <option>Standard Clean</option>
+          <option>Deep Clean</option>
+          <option>Move In / Move Out</option>
+          <option>Office Clean</option>
+          <option>Pet-Friendly Clean</option>
+          <option>Post-Event Cleanup</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-full">
+      <label for="details">Tell Us About Your Space</label>
+      <textarea id="details" placeholder="e.g. 3 bed / 2 bath townhouse, biweekly preferred..."></textarea>
+    </div>
+    <div class="form-submit">
+      <button class="btn" onclick="alert('Thanks! We\'ll be in touch within 24 hours.')">Request Free Quote</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Happy Valley Cleaners</h4>
+      <p>Family-owned cleaning service proudly serving State College and Centre County since 2012.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Service Areas</h4>
+      <a href="#">State College</a>
+      <a href="#">Bellefonte</a>
+      <a href="#">Boalsburg</a>
+      <a href="#">Lemont</a>
+      <a href="#">Port Matilda</a>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Get a Quote</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>&#128222; (814) 555-1234</p>
+      <p>&#128231; hello@happyvalleycleaners.com</p>
+      <p>&#128205; State College, PA 16801</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Happy Valley Cleaners. All rights reserved. | Proudly local in State College, PA.
+  </div>
+</footer>
+
+</body>
+</html>
